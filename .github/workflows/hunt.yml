@@ -9,6 +9,7 @@ jobs:
   hunt:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
       - name: Download project
         uses: actions/checkout@v4
