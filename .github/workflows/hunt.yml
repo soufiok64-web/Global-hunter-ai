@@ -1,21 +1,31 @@
 name: Global Hunter AI
 
 on:
-workflow_dispatch:
-schedule:
-- cron: “*/30 * * * *”
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: read
 
 jobs:
-hunt:
-runs-on: ubuntu-latest
-steps:
-- name: Download project
-uses: actions/checkout@v4
-- name: Setup Python
-uses: actions/setup-python@v5
-with:
-python-version: “3.11”
-- name: Run Hunter
-env:
-TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-run: python bot.py
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Hunter
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python bot.py
