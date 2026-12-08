@@ -3,7 +3,7 @@ name: Global Hunter AI
 on:
 workflow_dispatch:
 schedule:
-- cron: "*/30 * * * *"
+- cron: '*/30 * * * *'
 
 jobs:
 hunt:
